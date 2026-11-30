@@ -591,7 +591,6 @@ function renderApp() {
           <nav class="header-nav">
             <button class="nav-btn ${state.view === 'dashboard' ? 'active' : ''}" data-nav="dashboard">Dashboard</button>
             <button class="nav-btn ${['lots','lot-detail'].includes(state.view) ? 'active' : ''}" data-nav="lots">Lots</button>
-            <button class="nav-btn ${['challenge','challenge-lot-detail'].includes(state.view) ? 'active' : ''}" data-nav="challenge">🏆 $10→$5K</button>
             <button class="nav-btn ${state.view === 'invincible' ? 'active' : ''}" data-nav="invincible">📚 Invincible</button>
             <button class="nav-btn ${['consignment','consignor-detail','consignment-item-detail'].includes(state.view) ? 'active' : ''}" data-nav="consignment">🤝 Consignment</button>
           </nav>
