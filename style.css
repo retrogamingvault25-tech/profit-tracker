@@ -199,6 +199,7 @@ body {
   gap: 1rem;
   margin-bottom: 2rem;
 }
+.stats-grid-5 { grid-template-columns: repeat(5, 1fr); }
 
 .stat-card {
   background: var(--surface);

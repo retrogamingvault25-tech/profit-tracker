@@ -476,14 +476,17 @@ function getConsignmentOverallStats() {
   const totalItems = state.consignmentItems.length;
   const inHandCount = state.consignmentItems.filter(i => state.consignmentSales.filter(s => s.itemId === i.id).length === 0).length;
   const soldCount = totalItems - inHandCount;
-  let totalYourCut = 0, totalOwed = 0, totalPaidOut = 0;
+  let totalYourCut = 0, totalOwed = 0, totalPaidOut = 0, totalSales = 0, totalShipping = 0, salesCount = 0;
   state.consignmentItems.forEach(i => {
     const s = getConsignmentItemStats(i.id);
+    totalSales += s.totalGross;
+    totalShipping += s.totalShipping;
+    salesCount += s.salesCount;
     totalYourCut += s.yourCut;
     totalOwed += s.owed;
     totalPaidOut += (s.consignorCut - s.owed);
   });
-  return { totalItems, inHandCount, soldCount, totalYourCut, totalOwed, totalPaidOut, consignorCount: state.consignors.length };
+  return { totalItems, inHandCount, soldCount, totalSales, totalShipping, salesCount, totalYourCut, totalOwed, totalPaidOut, consignorCount: state.consignors.length };
 }
 
 function getConsignorOwed(consignorId) {
@@ -988,7 +991,7 @@ function renderConsignment() {
         <button class="btn btn-primary" data-open-modal="add-consignor">+ Add Consignor</button>
       </div>
 
-      <div class="stats-grid">
+      <div class="stats-grid stats-grid-5">
         <div class="stat-card">
           <div class="stat-label">Items In Hand</div>
           <div class="stat-value">${stats.inHandCount}</div>
@@ -998,6 +1001,11 @@ function renderConsignment() {
           <div class="stat-label">Items Sold</div>
           <div class="stat-value">${stats.soldCount}</div>
           <div class="stat-sub">${stats.consignorCount} consignor${stats.consignorCount !== 1 ? 's' : ''}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Sales</div>
+          <div class="stat-value">${fmt(stats.totalSales)}</div>
+          <div class="stat-sub">${stats.salesCount} sale${stats.salesCount !== 1 ? 's' : ''} · ${fmt(stats.totalShipping)} shipping</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Owed to Consignors</div>
